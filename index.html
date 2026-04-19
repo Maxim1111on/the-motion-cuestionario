@@ -62,11 +62,19 @@ var Q=[
 {id:11,n:"11",q:"\u00bfTe gustar\u00eda ser parte de algo especial que viene con THE MOTION?",s:"Algo grande se prepara por nuestro 11 aniversario",t:"single",o:["\u00a1S\u00cd! Quiero ser OG \ud83d\udd25","Me interesa, quiero saber m\u00e1s","Solo quiero info de workshops"]}
 ];
 
-var S={step:-1,ans:{},done:false,code:"",res:[],admin:false,taps:0,timer:null};
+var S={step:-1,ans:{},done:false,code:"",res:[],admin:false,taps:0,timer:null,sending:false};
 
 function load(){try{var d=localStorage.getItem("tm-res4");if(d)S.res=JSON.parse(d);}catch(e){}}
 function save(d){S.res.push(d);try{localStorage.setItem("tm-res4",JSON.stringify(S.res));}catch(e){}}
 function gc(){var c="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",r="TM-";for(var i=0;i<6;i++)r+=c[Math.floor(Math.random()*c.length)];return r;}
+
+function updateBtn(){
+  var btn=document.querySelector('.nav .btn-p');
+  if(!btn)return;
+  var v=valid();
+  btn.disabled=!v;
+  btn.style.opacity=v?'1':'0.3';
+}
 
 function valid(){
   if(S.step<0)return true;
@@ -79,15 +87,23 @@ function valid(){
 }
 
 function next(){
-  if(!valid())return;
+  if(!valid()||S.sending)return;
   if(S.step<Q.length-1){S.step++;render();}
-  else{S.code=gc();save({...S.ans,code:S.code,ts:new Date().toISOString()});S.done=true;render();}
+  else{
+    S.sending=true;
+    S.code=gc();
+    var entry=Object.assign({},S.ans,{code:S.code,ts:new Date().toISOString()});
+    save(entry);
+    if(typeof submitToSheet==='function')submitToSheet(entry);
+    S.done=true;
+    render();
+  }
 }
 function back(){if(S.step>=0){S.step--;render();}}
 
 function setSingle(id,val){S.ans[id]=val;render();}
-function setField(id,key,val){if(!S.ans[id])S.ans[id]={};S.ans[id][key]=val;}
-function setText(id,val){S.ans[id]=val;}
+function setField(id,key,val){if(!S.ans[id])S.ans[id]={};S.ans[id][key]=val;updateBtn();}
+function setText(id,val){S.ans[id]=val;updateBtn();}
 function toggleM(id,opt,mx){
   var cur=S.ans[id]||[];
   var i=cur.indexOf(opt);
