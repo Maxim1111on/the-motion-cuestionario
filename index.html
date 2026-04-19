@@ -123,6 +123,65 @@ function toggleM(id,opt,mx){
   else{if(mx&&cur.length>=mx)return;cur.push(opt);}
   S.ans[id]=cur;render();
 }
+function showToast(msg){
+  var t=document.createElement('div');
+  t.style.cssText='position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:#00C896;color:#0a0a0a;padding:12px 20px;border-radius:10px;font-size:13px;font-weight:700;z-index:1000;text-align:center;max-width:280px;box-shadow:0 4px 20px rgba(0,200,150,.4)';
+  t.textContent=msg;
+  document.body.appendChild(t);
+  setTimeout(function(){if(t.parentNode)t.parentNode.removeChild(t);},3000);
+}
+
+function fallbackCopy(text){
+  var ta=document.createElement('textarea');
+  ta.value=text;
+  ta.style.cssText='position:fixed;top:0;left:0;opacity:0;pointer-events:none';
+  document.body.appendChild(ta);
+  ta.focus();ta.select();
+  try{document.execCommand('copy');}catch(e){}
+  document.body.removeChild(ta);
+}
+
+function sendDM(){
+  var msg='Hola! Acabo de llenar el cuestionario, mi código OG es: '+S.code+' 🔥';
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(msg).then(function(){
+      showToast('Mensaje copiado — solo pega y envía 💚');
+    }).catch(function(){
+      fallbackCopy(msg);
+      showToast('Mensaje copiado — solo pega y envía 💚');
+    });
+  } else {
+    fallbackCopy(msg);
+    showToast('Mensaje copiado — solo pega y envía 💚');
+  }
+  setTimeout(function(){window.open('https://ig.me/m/themotionmx','_blank');},600);
+}
+
+function screenshotMode(){
+  var instrDiv=document.getElementById('instr-div');
+  var storyCard=document.getElementById('story-card');
+  var screenshotBtn=document.getElementById('screenshot-btn');
+  if(!instrDiv||!storyCard)return;
+  instrDiv.style.display='none';
+  if(screenshotBtn)screenshotBtn.style.display='none';
+  storyCard.style.borderRadius='0';
+  storyCard.style.border='none';
+  setTimeout(function(){
+    var restore=document.createElement('button');
+    restore.className='btn-s';
+    restore.style.cssText='position:fixed;bottom:20px;right:20px;z-index:999;opacity:0.6;font-size:12px';
+    restore.textContent='Mostrar todo';
+    restore.onclick=function(){
+      instrDiv.style.display='';
+      if(screenshotBtn)screenshotBtn.style.display='';
+      storyCard.style.borderRadius='16px';
+      storyCard.style.border='1.5px solid rgba(0,200,150,.2)';
+      document.body.removeChild(restore);
+    };
+    document.body.appendChild(restore);
+  },4000);
+}
+
 function tap(){
   S.taps++;clearTimeout(S.timer);
   S.timer=setTimeout(function(){S.taps=0;},2000);
@@ -205,11 +264,13 @@ function render(){
       +'<div style="font-size:11px;color:#555;margin-top:8px">@themotionmx</div>'
       +'</div>'
       // Instructions below card
-      +'<div style="padding:0 24px 28px">'
-      +'<div style="font-size:13px;color:#fff;font-weight:600;margin-bottom:6px">\ud83d\udcf8 Toma screenshot de la imagen de arriba</div>'
-      +'<div style="font-size:12px;color:#888;line-height:1.6;margin-bottom:16px">S\u00fabela a tus stories y etiqueta a <span style="color:#00C896;font-weight:600">@themotionmx</span> para desbloquear un beneficio extra \ud83c\udf81</div>'
+      +'<div id="instr-div" style="padding:0 24px 28px">'
+      +'<button id="screenshot-btn" onclick="screenshotMode()" style="width:100%;background:rgba(0,200,150,.1);border:1px solid rgba(0,200,150,.3);border-radius:10px;padding:13px;font-size:14px;color:#00C896;font-family:Outfit,sans-serif;font-weight:600;cursor:pointer;margin-bottom:12px;letter-spacing:1px">📸 MODO SCREENSHOT</button>'
+      +'<div style="font-size:13px;color:#fff;font-weight:600;margin-bottom:6px">Toma screenshot de la imagen de arriba</div>'
+      +'<div style="font-size:12px;color:#888;line-height:1.6;margin-bottom:16px">Súbela a tus stories y etiqueta a <span style="color:#00C896;font-weight:600">@themotionmx</span> para desbloquear un beneficio extra 🎁</div>'
+      +'<button id="dm-btn" onclick="sendDM()" style="width:100%;background:linear-gradient(135deg,#00C896,#00A87A);border:none;border-radius:10px;padding:14px;font-size:14px;font-weight:700;color:#0a0a0a;font-family:Outfit,sans-serif;cursor:pointer;letter-spacing:1px;margin-bottom:16px">📩 ENVIAR DM A @THEMOTIONMX</button>'
       +'<div style="width:100%;height:1px;background:rgba(255,255,255,.06);margin-bottom:16px"></div>'
-      +'<div style="font-size:11px;color:#555">Gu\u00e1rdalo. Lo vas a necesitar en julio. \ud83d\udc9a</div>'
+      +'<div style="font-size:11px;color:#555">Guárdalo. Lo vas a necesitar en julio. 💚</div>'
       +'</div>'
       +'</div>';
     return;
