@@ -49,7 +49,7 @@ body{font-family:'Outfit',sans-serif;background:#0a0a0a;color:#fff;min-height:10
 <div id="app" class="app"></div>
 <script>
 var Q=[
-{id:1,n:"01",q:"\u00bfC\u00f3mo te llamas y cu\u00e1l es tu Instagram?",t:"dual",f:[{k:"nombre",p:"Tu nombre",i:"\ud83d\udc64"},{k:"instagram",p:"@tu_instagram",i:"\ud83d\udcf1"}]},
+{id:1,n:"01",q:"\u00bfC\u00f3mo te llamas, cu\u00e1l es tu Instagram y tu email?",t:"dual",f:[{k:"nombre",p:"Tu nombre",i:"\ud83d\udc64"},{k:"instagram",p:"@tu_instagram",i:"\ud83d\udcf1"},{k:"email",p:"Tu email",i:"\ud83d\udce7"}]},
 {id:2,n:"02",q:"\u00bfQu\u00e9 edad tienes?",t:"single",o:["13-17","18-24","25-34","35-44","45+"]},
 {id:3,n:"03",q:"\u00bfQu\u00e9 clases de DANZA te interesan m\u00e1s?",s:"Puedes elegir varias",t:"multi",o:["Jazz","Ballet","Heels","Reggaet\u00f3n","Salsa","Bachata","Rutina / Coreograf\u00eda","Otro"]},
 {id:4,n:"04",q:"\u00bfQu\u00e9 clases de WELLNESS te interesan?",s:"Puedes elegir varias",t:"multi",o:["Yoga","GAP (gl\u00fateos, abdomen, pierna)","Funcional","Stretching / Flexibilidad","Ninguna por ahora"]},
@@ -59,7 +59,7 @@ var Q=[
 {id:8,n:"08",q:"\u00bfQu\u00e9 es lo que M\u00c1S te importa en un estudio?",s:"Elige m\u00e1ximo 2",t:"multi",mx:2,o:["Calidad de los maestros","Que el espacio se vea incre\u00edble","Buen sonido e iluminaci\u00f3n","Variedad de estilos y horarios","Comunidad y ambiente","Precio accesible"]},
 {id:9,n:"09",q:"\u00bfQu\u00e9 hace FALTA en los estudios que existen actualmente?",t:"text",p:"Dinos qu\u00e9 extra\u00f1as, qu\u00e9 mejorar\u00edas, qu\u00e9 te gustar\u00eda que fuera diferente..."},
 {id:10,n:"10",q:"\u00bfQu\u00e9 te motivar\u00eda a entrenar con m\u00e1s constancia?",s:"Elige m\u00e1ximo 2",t:"multi",mx:2,o:["Un espacio que me inspire al entrar","Maestros que me reten de verdad","Horarios que se adapten a mi vida","Sentir que pertenezco a una comunidad","Ver resultados reales en mi cuerpo","Tener un plan de entrenamiento claro"]},
-{id:11,n:"11",q:"\u00bfTe gustar\u00eda ser parte de algo especial que viene con THE MOTION?",s:"Algo grande se prepara por nuestro 11 aniversario",t:"single",o:["\u00a1S\u00cd! Quiero ser MOVER \ud83d\udd25","Me interesa, quiero saber m\u00e1s","Solo quiero info de workshops"]}
+{id:11,n:"11",q:"\u00bfTe gustar\u00eda ser parte de algo especial que viene con THE MOTION?",s:"Algo grande se prepara por nuestro 11 aniversario",t:"single",o:["\u00a1S\u00cd! Quiero ser OG \ud83d\udd25","Me interesa, quiero saber m\u00e1s","Solo quiero info de workshops"]}
 ];
 
 var S={step:-1,ans:{},done:false,code:"",res:[],admin:false,taps:0,timer:null};
@@ -71,7 +71,7 @@ function gc(){var c="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",r="TM-";for(var i=0;i<6;i
 function valid(){
   if(S.step<0)return true;
   var q=Q[S.step],a=S.ans[q.id];
-  if(q.t==="dual")return a&&a.nombre&&a.nombre.trim().length>0;
+  if(q.t==="dual")return a&&a.nombre&&a.nombre.trim().length>0&&a.email&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a.email.trim());
   if(q.t==="text")return a&&a.trim().length>0;
   if(q.t==="multi")return a&&a.length>0;
   if(q.t==="single")return!!a;
@@ -167,10 +167,10 @@ function render(){
       +'<div style="width:40px;height:1px;background:linear-gradient(90deg,transparent,#00C896,transparent);margin:0 auto 20px"></div>'
       // Message
       +'<div style="font-family:Bebas Neue,sans-serif;font-size:20px;letter-spacing:2px;color:#fff;margin-bottom:6px">SOY PARTE DE ALGO GRANDE</div>'
-      +'<div style="font-size:12px;color:#888;margin-bottom:20px;line-height:1.5">Algo incre\u00edble viene este julio.<br>Ya tengo mi c\u00f3digo MOVER.</div>'
+      +'<div style="font-size:12px;color:#888;margin-bottom:20px;line-height:1.5">Algo incre\u00edble viene este julio.<br>Ya tengo mi c\u00f3digo OG.</div>'
       // Code
       +'<div style="background:rgba(0,200,150,.08);border:1px solid rgba(0,200,150,.25);border-radius:10px;padding:16px 20px;margin-bottom:20px;display:inline-block">'
-      +'<div style="font-size:8px;letter-spacing:3px;color:#00C896;margin-bottom:6px;text-transform:uppercase">MI C\u00d3DIGO MOVER</div>'
+      +'<div style="font-size:8px;letter-spacing:3px;color:#00C896;margin-bottom:6px;text-transform:uppercase">MI C\u00d3DIGO OG</div>'
       +'<div style="font-family:Space Mono,monospace;font-size:24px;color:#fff;letter-spacing:4px">'+S.code+'</div>'
       +'</div>'
       // Tag
