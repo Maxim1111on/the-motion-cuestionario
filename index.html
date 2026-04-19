@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>THE MOTION — Cuestionario</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:wght@400;700&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Outfit',sans-serif;background:#0a0a0a;color:#fff;min-height:100vh;overflow-x:hidden}
+.app{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 16px}
+.card{width:100%;max-width:420px;padding:28px 24px;opacity:1;transform:translateY(0);transition:all .25s ease}
+.progress-wrap{position:fixed;top:0;left:0;right:0;height:3px;background:#1a1a1a;z-index:100}
+.progress-bar{height:100%;background:linear-gradient(90deg,#00C896,#00A87A);transition:width .4s ease;border-radius:0 2px 2px 0}
+.progress-label{position:fixed;top:10px;right:16px;font-size:11px;color:#444;font-family:'Space Mono',monospace;letter-spacing:1px;z-index:100}
+.q-num{font-family:'Space Mono',monospace;font-size:11px;color:#00C896;letter-spacing:4px;margin-bottom:8px}
+.q-title{font-family:'Bebas Neue',sans-serif;font-size:26px;color:#fff;letter-spacing:1px;line-height:1.15;margin:0 0 4px;font-weight:400}
+.q-sub{font-size:12px;color:#666;margin:4px 0 0;line-height:1.4}
+.input-wrap{display:flex;align-items:center;background:#1a1a1a;border:1px solid #2a2a2a;border-radius:10px;padding:4px 14px;margin-bottom:8px}
+.input-wrap span.icon{font-size:16px;margin-right:8px}
+.input-wrap input{flex:1;background:transparent;border:none;outline:none;color:#fff;font-size:15px;font-family:'Outfit',sans-serif;padding:12px 0}
+.txa{width:100%;background:#1a1a1a;border:1px solid #2a2a2a;border-radius:10px;padding:14px 16px;color:#fff;font-size:14px;font-family:'Outfit',sans-serif;outline:none;resize:vertical;min-height:80px;line-height:1.6}
+.opt{display:flex;align-items:center;gap:10px;padding:13px 16px;border-radius:10px;border:1px solid #2a2a2a;cursor:pointer;font-size:14px;font-family:'Outfit',sans-serif;text-align:left;transition:all .15s ease;width:100%;background:#1a1a1a;color:#ccc;margin-bottom:8px}
+.opt:active{transform:scale(.98)}
+.opt.sel{background:rgba(0,200,150,.15);border-color:#00C896;color:#00C896}
+.opt.dis{opacity:.35;pointer-events:none}
+.dot{width:14px;height:14px;border-radius:50%;background:#333;flex-shrink:0;transition:all .15s ease}
+.opt.sel .dot{background:#00C896;box-shadow:0 0 8px rgba(0,200,150,.4)}
+.chk{width:18px;height:18px;border-radius:5px;border:1.5px solid #444;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;color:#0a0a0a;font-weight:700;transition:all .15s ease}
+.opt.sel .chk{background:#00C896;border-color:#00C896}
+.nav{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:420px;margin-top:20px;padding:0 24px}
+.btn-p{background:linear-gradient(135deg,#00C896,#00A87A);color:#0a0a0a;border:none;border-radius:10px;padding:14px 32px;font-size:15px;font-weight:700;font-family:'Outfit',sans-serif;cursor:pointer;letter-spacing:1px;transition:all .2s ease}
+.btn-p:disabled{opacity:.3;cursor:default}
+.btn-p:active:not(:disabled){transform:scale(.97)}
+.btn-s{background:transparent;border:1px solid #333;border-radius:8px;padding:10px 16px;font-size:13px;color:#888;font-family:'Outfit',sans-serif;cursor:pointer}
+.divider{width:60px;height:2px;background:linear-gradient(90deg,transparent,#00C896,transparent);margin:16px auto}
+.code-box{background:#1a1a1a;border:1.5px solid #00C896;border-radius:12px;padding:20px 24px;margin-bottom:24px;text-align:center}
+.share-box{background:rgba(0,200,150,.08);border-radius:10px;padding:16px;margin-bottom:20px;text-align:center}
+.stat-title{font-size:10px;letter-spacing:3px;color:#00C896;font-weight:700;margin-bottom:10px;text-transform:uppercase}
+.stat-row{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.stat-row .lb{flex:1;font-size:13px;color:#ccc}
+.stat-row .br{height:18px;background:linear-gradient(90deg,#00C896,#00A87A);border-radius:4px;min-width:8px}
+.stat-row .vl{font-size:12px;color:#00C896;font-weight:700;min-width:20px;text-align:right}
+.oa{padding:8px 12px;background:#1a1a1a;border-radius:8px;margin-bottom:6px;font-size:13px;color:#aaa;border-left:2px solid #00C896}
+.db{padding:12px;background:#1a1a1a;border-radius:8px;margin-bottom:8px;font-size:12px;color:#aaa}
+</style>
+</head>
+<body>
+<div id="app" class="app"></div>
+<script>
+var Q=[
+{id:1,n:"01",q:"\u00bfC\u00f3mo te llamas y cu\u00e1l es tu Instagram?",t:"dual",f:[{k:"nombre",p:"Tu nombre",i:"\ud83d\udc64"},{k:"instagram",p:"@tu_instagram",i:"\ud83d\udcf1"}]},
+{id:2,n:"02",q:"\u00bfQu\u00e9 edad tienes?",t:"single",o:["13-17","18-24","25-34","35-44","45+"]},
+{id:3,n:"03",q:"\u00bfQu\u00e9 clases de DANZA te interesan m\u00e1s?",s:"Puedes elegir varias",t:"multi",o:["Jazz","Ballet","Heels","Reggaet\u00f3n","Salsa","Bachata","Rutina / Coreograf\u00eda","Otro"]},
+{id:4,n:"04",q:"\u00bfQu\u00e9 clases de WELLNESS te interesan?",s:"Puedes elegir varias",t:"multi",o:["Yoga","GAP (gl\u00fateos, abdomen, pierna)","Funcional","Stretching / Flexibilidad","Ninguna por ahora"]},
+{id:5,n:"05",q:"\u00bfEn qu\u00e9 horario preferir\u00edas tomar clase?",s:"Puedes elegir varios",t:"multi",o:["Ma\u00f1ana (7-10 am)","Media ma\u00f1ana (10-12 pm)","Tarde (2-5 pm)","Noche (6-9 pm)"]},
+{id:6,n:"06",q:"\u00bfCu\u00e1ntas veces por semana te gustar\u00eda entrenar?",t:"single",o:["1-2 veces","3-4 veces","5+ veces","Solo workshops / eventos"]},
+{id:7,n:"07",q:"\u00bfCu\u00e1nto invertir\u00edas al MES en tu entrenamiento?",t:"single",o:["$500 - $800","$800 - $1,200","$1,200 - $1,800","M\u00e1s de $1,800"]},
+{id:8,n:"08",q:"\u00bfQu\u00e9 es lo que M\u00c1S te importa en un estudio?",s:"Elige m\u00e1ximo 2",t:"multi",mx:2,o:["Calidad de los maestros","Que el espacio se vea incre\u00edble","Buen sonido e iluminaci\u00f3n","Variedad de estilos y horarios","Comunidad y ambiente","Precio accesible"]},
+{id:9,n:"09",q:"\u00bfQu\u00e9 hace FALTA en los estudios que existen actualmente?",t:"text",p:"Dinos qu\u00e9 extra\u00f1as, qu\u00e9 mejorar\u00edas, qu\u00e9 te gustar\u00eda que fuera diferente..."},
+{id:10,n:"10",q:"\u00bfQu\u00e9 te motivar\u00eda a entrenar con m\u00e1s constancia?",s:"Elige m\u00e1ximo 2",t:"multi",mx:2,o:["Un espacio que me inspire al entrar","Maestros que me reten de verdad","Horarios que se adapten a mi vida","Sentir que pertenezco a una comunidad","Ver resultados reales en mi cuerpo","Tener un plan de entrenamiento claro"]},
+{id:11,n:"11",q:"\u00bfTe gustar\u00eda ser parte de algo especial que viene con THE MOTION?",s:"Algo grande se prepara por nuestro 11 aniversario",t:"single",o:["\u00a1S\u00cd! Quiero ser MOVER \ud83d\udd25","Me interesa, quiero saber m\u00e1s","Solo quiero info de workshops"]}
+];
+
+var S={step:-1,ans:{},done:false,code:"",res:[],admin:false,taps:0,timer:null};
+
+function load(){try{var d=localStorage.getItem("tm-res4");if(d)S.res=JSON.parse(d);}catch(e){}}
+function save(d){S.res.push(d);try{localStorage.setItem("tm-res4",JSON.stringify(S.res));}catch(e){}}
+function gc(){var c="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",r="TM-";for(var i=0;i<6;i++)r+=c[Math.floor(Math.random()*c.length)];return r;}
+
+function valid(){
+  if(S.step<0)return true;
+  var q=Q[S.step],a=S.ans[q.id];
+  if(q.t==="dual")return a&&a.nombre&&a.nombre.trim().length>0;
+  if(q.t==="text")return a&&a.trim().length>0;
+  if(q.t==="multi")return a&&a.length>0;
+  if(q.t==="single")return!!a;
+  return true;
+}
+
+function next(){
+  if(!valid())return;
+  if(S.step<Q.length-1){S.step++;render();}
+  else{S.code=gc();save({...S.ans,code:S.code,ts:new Date().toISOString()});S.done=true;render();}
+}
+function back(){if(S.step>=0){S.step--;render();}}
+
+function setSingle(id,val){S.ans[id]=val;render();}
+function setField(id,key,val){if(!S.ans[id])S.ans[id]={};S.ans[id][key]=val;}
+function setText(id,val){S.ans[id]=val;}
+function toggleM(id,opt,mx){
+  var cur=S.ans[id]||[];
+  var i=cur.indexOf(opt);
+  if(i>=0){cur.splice(i,1);}
+  else{if(mx&&cur.length>=mx)return;cur.push(opt);}
+  S.ans[id]=cur;render();
+}
+function tap(){
+  S.taps++;clearTimeout(S.timer);
+  S.timer=setTimeout(function(){S.taps=0;},2000);
+  if(S.taps>=5){S.admin=true;S.taps=0;render();}
+}
+
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+
+function render(){
+  var app=document.getElementById("app");
+
+  if(S.admin){
+    var R=S.res,T=R.length;
+    function cnt(key){var m={};R.forEach(function(r){var v=r[key];if(Array.isArray(v))v.forEach(function(x){m[x]=(m[x]||0)+1;});else if(v)m[v]=(m[v]||0)+1;});return Object.entries(m).sort(function(a,b){return b[1]-a[1];});}
+    var secs=[{t:"Clases Danza",d:cnt(3)},{t:"Clases Wellness",d:cnt(4)},{t:"Horarios",d:cnt(5)},{t:"Presupuesto mensual",d:cnt(7)},{t:"Lo m\u00e1s importante en un estudio",d:cnt(8)},{t:"Motivaci\u00f3n para entrenar",d:cnt(10)},{t:"Edad",d:cnt(2)},{t:"Frecuencia",d:cnt(6)},{t:"Nivel de inter\u00e9s",d:cnt(11)}];
+    var h='<div style="max-width:500px;margin:0 auto;width:100%;padding:20px;overflow-y:auto"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px"><h2 style="font-family:Bebas Neue,sans-serif;font-size:28px;letter-spacing:2px;margin:0">Respuestas ('+T+')</h2><button class="btn-s" onclick="S.admin=false;render()">Cerrar</button></div>';
+    if(T===0){h+='<p style="color:#666;text-align:center;margin-top:60px">A\u00fan no hay respuestas</p>';}
+    else{
+      secs.forEach(function(s){h+='<div style="margin-bottom:24px"><div class="stat-title">'+s.t+'</div>';s.d.forEach(function(e){h+='<div class="stat-row"><div class="lb">'+esc(e[0])+'</div><div class="br" style="width:'+Math.max(e[1]/T*120,8)+'px"></div><div class="vl">'+e[1]+'</div></div>';});h+='</div>';});
+      h+='<div class="stat-title" style="margin-top:30px">Qu\u00e9 falta en los estudios actuales</div>';
+      R.filter(function(r){return r[9];}).forEach(function(r){h+='<div class="oa"><span style="color:#666;font-size:11px">'+(r[1]&&r[1].nombre?esc(r[1].nombre):"An\u00f3n")+': </span>'+esc(r[9])+'</div>';});
+      h+='<div class="stat-title" style="margin-top:24px">Base de datos</div>';
+      R.forEach(function(r){h+='<div class="db"><div style="color:#fff;font-weight:600;margin-bottom:4px">'+(r[1]&&r[1].nombre?esc(r[1].nombre):"\u2014")+' <span style="color:#666">| '+(r[1]&&r[1].instagram?esc(r[1].instagram):"sin ig")+'</span></div><div>Edad: '+(r[2]||"\u2014")+' | Freq: '+(r[6]||"\u2014")+' | $: '+(r[7]||"\u2014")+'</div><div>C\u00f3digo: <span style="color:#00C896">'+r.code+'</span></div></div>';});
+    }
+    h+='</div>';app.innerHTML=h;return;
+  }
+
+  if(S.step===-1&&!S.done){
+    app.innerHTML='<div class="card" style="text-align:center">'
+      +'<div style="width:80px;height:80px;margin:0 auto 20px">'
+      +'<svg viewBox="0 0 100 100" width="80" height="80"><circle cx="50" cy="50" r="40" fill="none" stroke="#00C896" stroke-width="1.5" opacity=".5"><animateTransform attributeName="transform" type="rotate" from="0 50 50" to="360 50 50" dur="20s" repeatCount="indefinite"/></circle><circle cx="50" cy="50" r="30" fill="none" stroke="#00C896" stroke-width="1" opacity=".25" stroke-dasharray="4 6"><animateTransform attributeName="transform" type="rotate" from="360 50 50" to="0 50 50" dur="12s" repeatCount="indefinite"/></circle><circle cx="50" cy="50" r="20" fill="none" stroke="#00C896" stroke-width=".7" opacity=".15" stroke-dasharray="2 5"><animateTransform attributeName="transform" type="rotate" from="0 50 50" to="360 50 50" dur="8s" repeatCount="indefinite"/></circle></svg>'
+      +'</div>'
+      +'<div id="logotap" style="cursor:default;user-select:none;margin-bottom:6px">'
+      +'<div style="display:flex;align-items:center;justify-content:center;gap:0;margin-bottom:4px">'
+      +'<span style="font-family:Helvetica,Arial,sans-serif;font-weight:200;font-size:28px;letter-spacing:4px;color:rgba(255,255,255,.55)">THE&nbsp;</span>'
+      +'<span style="font-family:Helvetica,Arial,sans-serif;font-weight:900;font-size:32px;letter-spacing:1px;color:#fff">M</span>'
+      +'<span style="display:inline-block;width:26px;height:26px;position:relative;top:1px;margin:0 -1px"><svg viewBox="0 0 40 40" width="26" height="26"><defs><linearGradient id="vg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#00E8A0;stop-opacity:1"/><stop offset="50%" style="stop-color:#00C896;stop-opacity:.8"/><stop offset="100%" style="stop-color:#008866;stop-opacity:.6"/></linearGradient></defs><circle cx="20" cy="20" r="10" fill="none" stroke="url(#vg)" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="20 8"><animateTransform attributeName="transform" type="rotate" from="0 20 20" to="360 20 20" dur="6s" repeatCount="indefinite"/></circle><circle cx="20" cy="20" r="6" fill="none" stroke="#00C896" stroke-width="2" opacity=".6" stroke-dasharray="12 6"><animateTransform attributeName="transform" type="rotate" from="360 20 20" to="0 20 20" dur="4s" repeatCount="indefinite"/></circle><circle cx="20" cy="20" r="3" fill="none" stroke="#00E8A0" stroke-width="1.5" opacity=".4"><animateTransform attributeName="transform" type="rotate" from="0 20 20" to="360 20 20" dur="3s" repeatCount="indefinite"/></circle></svg></span>'
+      +'<span style="font-family:Helvetica,Arial,sans-serif;font-weight:900;font-size:32px;letter-spacing:1px;color:#fff">TION</span>'
+      +'</div>'
+      +'</div>'
+      +'<div style="font-family:Space Mono,monospace;font-size:10px;letter-spacing:5px;color:#00C896;margin-bottom:20px">11 A\u00d1OS</div>'
+      +'<div class="divider"></div>'
+      +'<p style="font-size:14px;color:#999;line-height:1.7;max-width:300px;margin:0 auto 8px">Queremos conocerte. Responde 11 preguntas r\u00e1pidas y obt\u00e9n acceso a una <span style="color:#00C896;font-weight:600">sorpresa exclusiva</span> este julio.</p>'
+      +'<p style="font-size:12px;color:#555;margin-bottom:24px">\u23f1 Toma menos de 3 minutos</p>'
+      +'<button class="btn-p" onclick="next()">EMPEZAR \u2192</button>'
+      +'</div>';
+    document.getElementById("logotap").addEventListener("click",tap);
+    return;
+  }
+
+  if(S.done){
+    app.innerHTML='<div class="card" style="text-align:center;padding:0">'
+      // Story card
+      +'<div id="story-card" style="background:#0a0a0a;border:1.5px solid rgba(0,200,150,.2);border-radius:16px;padding:40px 24px 32px;position:relative;overflow:hidden;margin-bottom:20px">'
+      // Glow effect
+      +'<div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(0,200,150,.1) 0%,transparent 70%);pointer-events:none"></div>'
+      // Animated rings
+      +'<div style="width:60px;height:60px;margin:0 auto 16px;position:relative">'
+      +'<svg viewBox="0 0 100 100" width="60" height="60"><circle cx="50" cy="50" r="40" fill="none" stroke="#00C896" stroke-width="1.5" opacity=".4"><animateTransform attributeName="transform" type="rotate" from="0 50 50" to="360 50 50" dur="20s" repeatCount="indefinite"/></circle><circle cx="50" cy="50" r="30" fill="none" stroke="#00C896" stroke-width="1" opacity=".2" stroke-dasharray="4 6"><animateTransform attributeName="transform" type="rotate" from="360 50 50" to="0 50 50" dur="12s" repeatCount="indefinite"/></circle></svg>'
+      +'</div>'
+      // Logo
+      +'<div style="display:flex;align-items:center;justify-content:center;gap:0;margin-bottom:4px">'
+      +'<span style="font-family:Helvetica,Arial,sans-serif;font-weight:200;font-size:22px;letter-spacing:3px;color:rgba(255,255,255,.55)">THE&nbsp;</span>'
+      +'<span style="font-family:Helvetica,Arial,sans-serif;font-weight:900;font-size:26px;letter-spacing:1px;color:#fff">M</span>'
+      +'<span style="display:inline-block;width:22px;height:22px;position:relative;top:1px;margin:0 -1px"><svg viewBox="0 0 40 40" width="22" height="22"><defs><linearGradient id="vg2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#00E8A0;stop-opacity:1"/><stop offset="50%" style="stop-color:#00C896;stop-opacity:.8"/><stop offset="100%" style="stop-color:#008866;stop-opacity:.6"/></linearGradient></defs><circle cx="20" cy="20" r="10" fill="none" stroke="url(#vg2)" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="20 8"><animateTransform attributeName="transform" type="rotate" from="0 20 20" to="360 20 20" dur="6s" repeatCount="indefinite"/></circle><circle cx="20" cy="20" r="6" fill="none" stroke="#00C896" stroke-width="2" opacity=".6" stroke-dasharray="12 6"><animateTransform attributeName="transform" type="rotate" from="360 20 20" to="0 20 20" dur="4s" repeatCount="indefinite"/></circle><circle cx="20" cy="20" r="3" fill="none" stroke="#00E8A0" stroke-width="1.5" opacity=".4"><animateTransform attributeName="transform" type="rotate" from="0 20 20" to="360 20 20" dur="3s" repeatCount="indefinite"/></circle></svg></span>'
+      +'<span style="font-family:Helvetica,Arial,sans-serif;font-weight:900;font-size:26px;letter-spacing:1px;color:#fff">TION</span>'
+      +'</div>'
+      +'<div style="font-family:Space Mono,monospace;font-size:9px;letter-spacing:4px;color:#00C896;margin-bottom:20px">11 A\u00d1OS</div>'
+      // Divider
+      +'<div style="width:40px;height:1px;background:linear-gradient(90deg,transparent,#00C896,transparent);margin:0 auto 20px"></div>'
+      // Message
+      +'<div style="font-family:Bebas Neue,sans-serif;font-size:20px;letter-spacing:2px;color:#fff;margin-bottom:6px">SOY PARTE DE ALGO GRANDE</div>'
+      +'<div style="font-size:12px;color:#888;margin-bottom:20px;line-height:1.5">Algo incre\u00edble viene este julio.<br>Ya tengo mi c\u00f3digo MOVER.</div>'
+      // Code
+      +'<div style="background:rgba(0,200,150,.08);border:1px solid rgba(0,200,150,.25);border-radius:10px;padding:16px 20px;margin-bottom:20px;display:inline-block">'
+      +'<div style="font-size:8px;letter-spacing:3px;color:#00C896;margin-bottom:6px;text-transform:uppercase">MI C\u00d3DIGO MOVER</div>'
+      +'<div style="font-family:Space Mono,monospace;font-size:24px;color:#fff;letter-spacing:4px">'+S.code+'</div>'
+      +'</div>'
+      // Tag
+      +'<div style="font-size:11px;color:#555;margin-top:8px">@themotionmx</div>'
+      +'</div>'
+      // Instructions below card
+      +'<div style="padding:0 24px 28px">'
+      +'<div style="font-size:13px;color:#fff;font-weight:600;margin-bottom:6px">\ud83d\udcf8 Toma screenshot de la imagen de arriba</div>'
+      +'<div style="font-size:12px;color:#888;line-height:1.6;margin-bottom:16px">S\u00fabela a tus stories y etiqueta a <span style="color:#00C896;font-weight:600">@themotionmx</span> para desbloquear un beneficio extra \ud83c\udf81</div>'
+      +'<div style="width:100%;height:1px;background:rgba(255,255,255,.06);margin-bottom:16px"></div>'
+      +'<div style="font-size:11px;color:#555">Gu\u00e1rdalo. Lo vas a necesitar en julio. \ud83d\udc9a</div>'
+      +'</div>'
+      +'</div>';
+    return;
+  }
+
+  var q=Q[S.step],a=S.ans[q.id],prog=((S.step+1)/Q.length)*100;
+  var h='<div class="progress-wrap"><div class="progress-bar" style="width:'+prog+'%"></div></div><div class="progress-label">'+(S.step+1)+' / '+Q.length+'</div><div class="card"><div class="q-num">'+q.n+'</div><h2 class="q-title">'+q.q+'</h2>'+(q.s?'<p class="q-sub">'+q.s+'</p>':'')+'<div style="margin-top:20px">';
+
+  if(q.t==="dual"){
+    q.f.forEach(function(f){
+      var v=a&&a[f.k]?esc(a[f.k]):"";
+      h+='<div class="input-wrap"><span class="icon">'+f.i+'</span><input placeholder="'+f.p+'" value="'+v+'" oninput="setField('+q.id+',\''+f.k+'\',this.value)"></div>';
+    });
+  }
+  else if(q.t==="single"){
+    q.o.forEach(function(opt){
+      var sel=a===opt;
+      h+='<div class="opt'+(sel?" sel":"")+'" onclick="setSingle('+q.id+',\''+esc(opt).replace(/'/g,"\\'")+'\')"><span class="dot"></span>'+esc(opt)+'</div>';
+    });
+  }
+  else if(q.t==="multi"){
+    q.o.forEach(function(opt){
+      var sel=(a||[]).indexOf(opt)>=0;
+      var dis=q.mx&&!sel&&(a||[]).length>=q.mx;
+      h+='<div class="opt'+(sel?" sel":"")+(dis?" dis":"")+'" onclick="'+(dis?"":"toggleM("+q.id+",'"+esc(opt).replace(/'/g,"\\'")+"',"+(q.mx||0)+")")+'"  ><span class="chk">'+(sel?"\u2713":"")+'</span>'+esc(opt)+'</div>';
+    });
+  }
+  else if(q.t==="text"){
+    h+='<textarea class="txa" id="ta_'+q.id+'" placeholder="'+esc(q.p)+'" oninput="setText('+q.id+',this.value)">'+(a?esc(a):"")+'</textarea>';
+  }
+
+  h+='</div></div><div class="nav"><button class="btn-s" onclick="back()">\u2190 Atr\u00e1s</button><button class="btn-p" style="font-size:14px;padding:12px 28px'+(valid()?"":";opacity:.3")+'" '+(valid()?"":"disabled")+' onclick="next()">'+(S.step===Q.length-1?"ENVIAR \ud83d\udd25":"Siguiente \u2192")+'</button></div>';
+
+  app.innerHTML=h;
+}
+
+load();render();
+</script>
+</body>
+</html>
